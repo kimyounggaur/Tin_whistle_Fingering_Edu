@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko" data-model="data/TinWhistle_D_Hands_web.glb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>틴휘슬 운지법 배우기</title>
+<meta name="description" content="D조 틴휘슬의 25음 운지를 3D 손과 구멍 지도, 소리로 배우는 웹앱입니다.">
+<meta name="theme-color" content="#dbe6ff">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preload" href="fonts/tw-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-sharp" viewBox="0 0 249 698"><path transform="matrix(1 0 0 -1 0 350)" d="M237 118C244 121 249 129 249 135V206C249 211 246 214 242 214C240 214 239 214 237 213C237 213 217 205 212 204C205 204 198 209 198 217V339C198 345 192 350 184 350C174 350 168 345 168 339V209C167 199 164 186 155 180C143 173 109 159 92 155C83 155 80 167 80 175V295C80 301 73 306 66 306C56 306 50 301 50 295V160C50 146 44 136 38 133C32 130 12 122 12 122C5 120 0 112 0 106V35C0 29 3 26 9 26L11 27C12 27 27 33 35 37L36 38C44 38 50 28 50 20V-79C50 -90 45 -99 39 -102C33 -104 12 -113 12 -113C5 -115 0 -123 0 -129V-200C0 -206 3 -209 9 -209L11 -208C12 -208 26 -202 35 -199C36 -198 37 -198 38 -198C45 -198 50 -209 50 -214V-337C50 -343 56 -348 63 -348C73 -348 80 -343 80 -337V-198C80 -185 85 -178 90 -176L151 -151C151 -151 152 -151 152 -151L154 -150C163 -150 168 -162 168 -168V-293C168 -299 174 -304 181 -304C192 -304 198 -299 198 -293V-151C198 -143 202 -131 209 -128C216 -125 237 -117 237 -117C244 -114 249 -106 249 -100V-29C249 -24 246 -21 242 -21C240 -21 239 -21 237 -22L211 -32C205 -32 198 -26 198 -14V79C198 86 203 105 211 108ZM168 -45C162 -65 115 -85 92 -85C86 -85 81 -83 80 -80C78 -76 77 -54 77 -30C77 1 78 36 80 44C82 61 128 82 153 82C160 82 166 80 168 76C170 71 172 46 172 19C172 -8 170 -36 168 -45Z"/></symbol>
+<symbol id="i-clef" viewBox="0 0 671 1756"><path transform="matrix(1 0 0 -1 0 1098)" d="M376 415C374 427 376 428 382 434C490 535 572 662 572 815C572 902 548 988 507 1048C492 1070 466 1098 455 1098C441 1098 410 1072 390 1050C316 968 292 843 292 739C292 681 299 616 306 575C308 563 309 561 297 551C153 432 0 289 0 87C0 -87 119 -252 364 -252C387 -252 413 -250 433 -246C444 -244 446 -243 448 -255C460 -322 475 -409 475 -456C475 -604 375 -622 316 -622C262 -622 236 -606 236 -593C236 -586 245 -583 268 -576C299 -567 335 -540 335 -482C335 -427 300 -380 239 -380C172 -380 132 -433 132 -495C132 -560 171 -658 322 -658C389 -658 519 -628 519 -458C519 -401 501 -306 490 -244C488 -232 489 -233 503 -227C604 -187 671 -102 671 11C671 139 577 252 430 252C404 252 404 252 401 270ZM470 943C503 943 530 916 530 861C530 750 435 660 356 591C349 585 345 586 343 599C339 625 337 659 337 691C337 847 409 943 470 943ZM361 262C364 243 364 244 346 238C258 208 201 129 201 44C201 -46 248 -110 316 -133C324 -136 336 -139 343 -139C351 -139 355 -134 355 -128C355 -121 347 -118 340 -115C298 -97 268 -54 268 -8C268 49 307 92 368 109C384 113 386 112 388 101L438 -197C440 -208 439 -208 424 -211C408 -214 388 -216 368 -216C193 -216 80 -119 80 20C80 79 90 158 173 252C233 319 279 356 326 394C336 402 338 401 340 390ZM430 103C428 115 429 118 441 117C522 110 589 42 589 -46C589 -109 551 -160 495 -188C483 -194 481 -194 479 -182Z"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.4L12 18.6V5.4L7.4 9.5z" fill="currentColor"/><path d="M15 9.2a4 4 0 0 1 0 5.6M17.6 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.4L12 18.6V5.4L7.4 9.5z" fill="currentColor"/><path d="m15.4 9.4 5.2 5.2m0-5.2-5.2 5.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11m0-11-11 11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor"/></symbol>
+</svg>
+<div id="app">
+<header>
+  <h1>틴휘슬 운지법 배우기 <span>D조</span></h1>
+  <button id="sound" class="round" aria-pressed="true"><svg><use href="#i-sound"/></svg><span>소리 켜짐</span></button>
+  <button id="help" class="round" aria-haspopup="dialog"><b aria-hidden="true">?</b><span>안내</span></button>
+</header>
+
+<section id="stage" aria-label="틴휘슬을 쥔 두 손">
+  <div id="bar"><div id="views" role="group" aria-label="보는 방향"></div><button id="slow" aria-pressed="false">느리게</button></div>
+  <div id="scene" data-on="pic">
+    <span class="tag" data-h="left">왼손</span><span class="tag" data-h="right">오른손</span>
+    <figure id="big" hidden><img alt="" width="400" height="400"><figcaption></figcaption></figure>
+    <p id="load" role="status" hidden><span></span><progress max="1" value="0"></progress></p>
+    <p id="check">쥐는 자세는 강사 확인 전이에요</p>
+  </div>
+  <div id="map" role="img"><span class="pipe"></span><span class="head"></span><ol></ol></div>
+</section>
+
+<section id="note" aria-label="지금 배울 음">
+  <p class="cap">지금 배울 음</p>
+  <h2 id="name"></h2>
+  <p id="pitch"></p>
+  <svg id="staff" viewBox="0 0 176 108" role="img"></svg>
+  <button id="hear"><svg><use href="#i-sound"/></svg><span></span></button>
+  <div id="how" aria-live="polite"><b></b><span></span></div>
+  <button id="alt" aria-pressed="false" hidden>다른 운지</button>
+</section>
+
+<section id="dock" aria-label="음 고르기">
+  <div id="regs" role="group" aria-label="음역과 부는 세기">
+    <button data-r="0" aria-pressed="true"><b>낮은 음</b><span>살짝 불어요</span><kbd>Ctrl + 1~8</kbd></button>
+    <button data-r="1" aria-pressed="false"><b>높은 음</b><span>조금 더 세게 불어요</span><kbd>Shift + 1~8</kbd></button>
+    <button id="scale"><svg><use href="#i-play"/></svg><span>음계 듣기</span></button>
+  </div>
+  <div id="keys"></div>
+</section>
+</div>
+
+<dialog id="guide" aria-labelledby="guide-t">
+  <div class="top"><h2 id="guide-t">안내</h2><button id="close" class="round" aria-label="안내 닫기"><svg><use href="#i-close"/></svg></button></div>
+  <div class="cols">
+  <section><h3>쥐는 법</h3>
+  <p>왼손이 위쪽 1~3번, 오른손이 아래쪽 4~6번 구멍을 맡아요. 손끝보다 조금 안쪽, 지문이 있는 도톰한 살로 구멍을 덮어요. 두 엄지는 뒤에서 받치고, 오른손 새끼손가락은 관에 가볍게 얹어요. 화면의 쥐는 자세는 아직 강사 확인을 받지 않았어요.</p></section>
+  <section><h3>낮은 음과 높은 음</h3>
+  <p>손 모양이 같아도 살짝 불면 낮은 음, 조금 더 세게 불면 높은 음이 나요. ‘낮은 음’과 ‘높은 음’ 단추를 번갈아 누르면 손은 거의 그대로이고 부는 세기만 바뀌어요. 레와 도는 두 음역의 손 모양이 달라요.</p></section>
+  <section><h3>소리</h3>
+  <p>틴휘슬은 악보에 적힌 음보다 한 옥타브 높은 소리가 나요. 이 앱도 실제 높이로 들려줘요. 소리가 나지 않으면 휴대폰의 무음 스위치와 화면 위의 소리 단추를 확인해 주세요. 건반을 누르고 있으면 소리가 이어져요.</p></section>
+  <section><h3>손 보기</h3>
+  <p>3D 손은 끌면 돌아가고, 두 손가락으로 벌리면 커져요. 움직임이 느린 기기에서는 그림으로 바꿔 보세요.</p>
+  <div id="mode" role="group" aria-label="손을 보여 주는 방법"><button data-m="3d" aria-pressed="true">3D 손</button><button data-m="pic" aria-pressed="false">그림</button></div></section>
+  <section class="pc"><h3>단축키</h3>
+  <dl><dt><kbd>1</kbd>~<kbd>8</kbd></dt><dd>지금 음역의 레부터 높은 레까지</dd><dt><kbd>Ctrl</kbd> + 숫자</dt><dd>낮은 음</dd><dt><kbd>Shift</kbd> + 숫자</dt><dd>높은 음</dd><dt><kbd>Alt</kbd> + <kbd>1</kbd>~<kbd>5</kbd></dt><dd>지금 음역의 레<svg class="s" role="img" aria-label="샤프"><use href="#i-sharp"/></svg>, 파, 솔<svg class="s" role="img" aria-label="샤프"><use href="#i-sharp"/></svg>, 라<svg class="s" role="img" aria-label="샤프"><use href="#i-sharp"/></svg>, 도</dd><dt><kbd aria-label="왼쪽 화살표"><svg class="ar"><use href="#i-arrow"/></svg></kbd> <kbd aria-label="오른쪽 화살표"><svg class="ar r"><use href="#i-arrow"/></svg></kbd></dt><dd>앞의 음, 다음 음</dd><dt><kbd>Space</kbd></dt><dd>지금 음 다시 듣기</dd></dl></section>
+  <section><h3>자료</h3>
+  <p>운지는 Clarke와 Susato의 공식 운지표를 맞춰 보고 정했어요. 손의 피부와 소리는 만들어 낸 것이며 실제 사람과 악기를 찍거나 녹음한 것이 아니에요. <a href="LICENSES.txt">사용 허락 문구</a></p></section>
+  </div>
+</dialog>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
