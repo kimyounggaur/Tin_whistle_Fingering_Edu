@@ -1,32 +1,38 @@
 <!DOCTYPE html>
-<html lang="ko" data-model="data/TinWhistle_D_Hands_web.glb">
+<html lang="ko" data-model="data/TinWhistle_D_Hands_web.glb" data-kinds="data/kinds/TinWhistle_*_web.glb">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>틴휘슬 운지법 배우기</title>
-<meta name="description" content="D조 틴휘슬의 25음 운지를 3D 손과 구멍 지도, 소리로 배우는 웹앱입니다.">
+<meta name="description" content="D조 틴휘슬의 25음 운지를 3D 손과 구멍 지도, 소리로 배우고, 휘슬 12종을 3D로 돌려 보는 웹앱입니다.">
 <meta name="theme-color" content="#dbe6ff">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preload" href="fonts/tw-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/kinds.css">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script>document.documentElement.dataset.view = location.hash.startsWith("#kinds") ? "kinds" : "app";</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="i-sharp" viewBox="0 0 249 698"><path transform="matrix(1 0 0 -1 0 350)" d="M237 118C244 121 249 129 249 135V206C249 211 246 214 242 214C240 214 239 214 237 213C237 213 217 205 212 204C205 204 198 209 198 217V339C198 345 192 350 184 350C174 350 168 345 168 339V209C167 199 164 186 155 180C143 173 109 159 92 155C83 155 80 167 80 175V295C80 301 73 306 66 306C56 306 50 301 50 295V160C50 146 44 136 38 133C32 130 12 122 12 122C5 120 0 112 0 106V35C0 29 3 26 9 26L11 27C12 27 27 33 35 37L36 38C44 38 50 28 50 20V-79C50 -90 45 -99 39 -102C33 -104 12 -113 12 -113C5 -115 0 -123 0 -129V-200C0 -206 3 -209 9 -209L11 -208C12 -208 26 -202 35 -199C36 -198 37 -198 38 -198C45 -198 50 -209 50 -214V-337C50 -343 56 -348 63 -348C73 -348 80 -343 80 -337V-198C80 -185 85 -178 90 -176L151 -151C151 -151 152 -151 152 -151L154 -150C163 -150 168 -162 168 -168V-293C168 -299 174 -304 181 -304C192 -304 198 -299 198 -293V-151C198 -143 202 -131 209 -128C216 -125 237 -117 237 -117C244 -114 249 -106 249 -100V-29C249 -24 246 -21 242 -21C240 -21 239 -21 237 -22L211 -32C205 -32 198 -26 198 -14V79C198 86 203 105 211 108ZM168 -45C162 -65 115 -85 92 -85C86 -85 81 -83 80 -80C78 -76 77 -54 77 -30C77 1 78 36 80 44C82 61 128 82 153 82C160 82 166 80 168 76C170 71 172 46 172 19C172 -8 170 -36 168 -45Z"/></symbol>
+<symbol id="i-flat" viewBox="0 0 226 614"><path transform="matrix(1 0 0 -1 0 439)" d="M12 -170C15 -174 18 -175 21 -175C24 -175 27 -173 27 -173C57 -156 81 -129 106 -112C195 -50 226 11 226 57C226 114 182 150 136 153C119 153 95 145 81 136C75 131 64 122 59 122C57 122 56 122 54 123C47 126 43 133 43 140C44 162 50 402 50 422C50 433 41 439 31 439C17 439 1 429 0 411C0 411 4 -160 12 -170ZM47 -81C47 -81 44 -21 44 19C44 35 45 47 46 51C53 71 93 100 116 100C145 100 157 67 157 42C157 -12 111 -66 68 -93C64 -95 61 -96 58 -96C49 -96 47 -86 47 -81Z"/></symbol>
 <symbol id="i-clef" viewBox="0 0 671 1756"><path transform="matrix(1 0 0 -1 0 1098)" d="M376 415C374 427 376 428 382 434C490 535 572 662 572 815C572 902 548 988 507 1048C492 1070 466 1098 455 1098C441 1098 410 1072 390 1050C316 968 292 843 292 739C292 681 299 616 306 575C308 563 309 561 297 551C153 432 0 289 0 87C0 -87 119 -252 364 -252C387 -252 413 -250 433 -246C444 -244 446 -243 448 -255C460 -322 475 -409 475 -456C475 -604 375 -622 316 -622C262 -622 236 -606 236 -593C236 -586 245 -583 268 -576C299 -567 335 -540 335 -482C335 -427 300 -380 239 -380C172 -380 132 -433 132 -495C132 -560 171 -658 322 -658C389 -658 519 -628 519 -458C519 -401 501 -306 490 -244C488 -232 489 -233 503 -227C604 -187 671 -102 671 11C671 139 577 252 430 252C404 252 404 252 401 270ZM470 943C503 943 530 916 530 861C530 750 435 660 356 591C349 585 345 586 343 599C339 625 337 659 337 691C337 847 409 943 470 943ZM361 262C364 243 364 244 346 238C258 208 201 129 201 44C201 -46 248 -110 316 -133C324 -136 336 -139 343 -139C351 -139 355 -134 355 -128C355 -121 347 -118 340 -115C298 -97 268 -54 268 -8C268 49 307 92 368 109C384 113 386 112 388 101L438 -197C440 -208 439 -208 424 -211C408 -214 388 -216 368 -216C193 -216 80 -119 80 20C80 79 90 158 173 252C233 319 279 356 326 394C336 402 338 401 340 390ZM430 103C428 115 429 118 441 117C522 110 589 42 589 -46C589 -109 551 -160 495 -188C483 -194 481 -194 479 -182Z"/></symbol>
 <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.4L12 18.6V5.4L7.4 9.5z" fill="currentColor"/><path d="M15 9.2a4 4 0 0 1 0 5.6M17.6 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.4L12 18.6V5.4L7.4 9.5z" fill="currentColor"/><path d="m15.4 9.4 5.2 5.2m0-5.2-5.2 5.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></symbol>
 <symbol id="i-close" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11m0-11-11 11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
 <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-whistle" viewBox="0 0 24 24"><path transform="rotate(45 12 12)" fill="currentColor" fill-rule="evenodd" d="M10.2 1h3.6l.9 6.8V22a1 1 0 0 1-1 1h-3.4a1 1 0 0 1-1-1V7.8zM10.7 4.6h2.6v1.7h-2.6zM12 11.1a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3zm0 3.6a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3zm0 3.6a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3z"/></symbol>
+<symbol id="i-rows" viewBox="0 0 24 24"><path d="M5 4v16M9.7 7.5V20M14.3 11v9M19 14v6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
 <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor"/></symbol>
 </svg>
 <div id="app">
 <header>
-  <h1>틴휘슬 운지법 배우기 <span>D조</span></h1>
-  <button id="sound" class="round" aria-pressed="true"><svg><use href="#i-sound"/></svg><span>소리 켜짐</span></button>
+  <h1>틴휘슬 운지법<em> 배우기</em> <span>D조</span></h1>
+  <a id="to-kinds" class="pill" href="#kinds"><svg aria-hidden="true"><use href="#i-whistle"/></svg>휘슬 종류</a>
+  <button id="sound" class="round snd" aria-pressed="true"><svg><use href="#i-sound"/></svg><span>소리 켜짐</span></button>
   <button id="help" class="round" aria-haspopup="dialog"><b aria-hidden="true">?</b><span>안내</span></button>
 </header>
 
@@ -61,6 +67,33 @@
 </section>
 </div>
 
+<div id="kinds">
+<header>
+  <a class="pill" href="#" aria-label="운지 화면으로 돌아가기"><svg aria-hidden="true"><use href="#i-arrow"/></svg>운지</a>
+  <h1>휘슬 종류 <span>12종</span></h1>
+  <button class="round snd" aria-pressed="true"><svg><use href="#i-sound"/></svg><span>소리 켜짐</span></button>
+</header>
+<section id="k-field" data-show="" aria-label="휘슬 12종">
+  <div id="k-pics" aria-hidden="true"></div>
+  <div id="k-say"><h2>보고 싶은 휘슬을 눌러 보세요</h2><p>길수록 낮은 소리가 나요. 기본 운지는 모두 같아요.</p></div>
+  <div id="k-list"></div>
+  <div id="k-one">
+    <div id="k-bar"><div id="k-looks" role="group" aria-label="보는 방향"></div><button id="k-all" class="pill"><svg aria-hidden="true"><use href="#i-rows"/></svg>모두 보기</button></div>
+    <div id="k-view" data-on="none"><svg id="k-over" aria-hidden="true"></svg><p id="k-load" role="status" hidden></p></div>
+    <div id="k-info">
+      <h2 id="k-name" tabindex="-1"></h2>
+      <p id="k-low"></p>
+      <div id="k-how" aria-live="polite"></div>
+      <div id="k-do"><button id="k-play" aria-pressed="false"><svg aria-hidden="true"><use href="#i-play"/></svg><span>음계 듣기</span></button>
+      <div id="k-plate" role="group" aria-label="관의 색" hidden><button data-plate="0" aria-pressed="true"><i class="brass"></i>황동</button><button data-plate="1" aria-pressed="false"><i class="nickel"></i>니켈 도금</button></div></div>
+      <p id="k-facts" class="sr"></p>
+      <p id="k-cap"></p>
+    </div>
+    <div id="k-dock"></div>
+  </div>
+</section>
+</div>
+
 <dialog id="guide" aria-labelledby="guide-t">
   <div class="top"><h2 id="guide-t">안내</h2><button id="close" class="round" aria-label="안내 닫기"><svg><use href="#i-close"/></svg></button></div>
   <div class="cols">
@@ -69,14 +102,16 @@
   <section><h3>낮은 음과 높은 음</h3>
   <p>손 모양이 같아도 살짝 불면 낮은 음, 조금 더 세게 불면 높은 음이 나요. ‘낮은 음’과 ‘높은 음’ 단추를 번갈아 누르면 손은 거의 그대로이고 부는 세기만 바뀌어요. 레와 도는 두 음역의 손 모양이 달라요.</p></section>
   <section><h3>소리</h3>
-  <p>틴휘슬은 악보에 적힌 음보다 한 옥타브 높은 소리가 나요. 이 앱도 실제 높이로 들려줘요. 소리가 나지 않으면 휴대폰의 무음 스위치와 화면 위의 소리 단추를 확인해 주세요. 건반을 누르고 있으면 소리가 이어져요.</p></section>
+  <p>틴휘슬은 악보에 적힌 음보다 한 옥타브 높은 소리가 나요. 이 앱도 실제 높이로 들려줘요. ‘휘슬 종류’에서는 휘슬마다 높이만 다르고 음색은 같은 연습음이 나와요. 소리가 나지 않으면 휴대폰의 무음 스위치와 화면 위의 소리 단추를 확인해 주세요. 건반을 누르고 있으면 소리가 이어져요.</p></section>
+  <section><h3>휘슬 종류</h3>
+  <p>위의 ‘휘슬 종류’를 누르면 로우 휘슬, 조가 다른 황동 휘슬, 재료가 다른 D조 휘슬까지 12종을 돌려 볼 수 있어요. 휘슬의 이름은 여섯 구멍을 모두 막았을 때 나는 음이에요. C 휘슬은 도, D 휘슬은 레가 나요. 기본 운지는 모두 같아요.</p></section>
   <section><h3>손 보기</h3>
   <p>3D 손은 끌면 돌아가고, 두 손가락으로 벌리면 커져요. 움직임이 느린 기기에서는 그림으로 바꿔 보세요.</p>
   <div id="mode" role="group" aria-label="손을 보여 주는 방법"><button data-m="3d" aria-pressed="true">3D 손</button><button data-m="pic" aria-pressed="false">그림</button></div></section>
   <section class="pc"><h3>단축키</h3>
-  <dl><dt><kbd>1</kbd>~<kbd>8</kbd></dt><dd>지금 음역의 레부터 높은 레까지</dd><dt><kbd>Ctrl</kbd> + 숫자</dt><dd>낮은 음</dd><dt><kbd>Shift</kbd> + 숫자</dt><dd>높은 음</dd><dt><kbd>Alt</kbd> + <kbd>1</kbd>~<kbd>5</kbd></dt><dd>지금 음역의 레<svg class="s" role="img" aria-label="샤프"><use href="#i-sharp"/></svg>, 파, 솔<svg class="s" role="img" aria-label="샤프"><use href="#i-sharp"/></svg>, 라<svg class="s" role="img" aria-label="샤프"><use href="#i-sharp"/></svg>, 도</dd><dt><kbd aria-label="왼쪽 화살표"><svg class="ar"><use href="#i-arrow"/></svg></kbd> <kbd aria-label="오른쪽 화살표"><svg class="ar r"><use href="#i-arrow"/></svg></kbd></dt><dd>앞의 음, 다음 음</dd><dt><kbd>Space</kbd></dt><dd>지금 음 다시 듣기</dd></dl></section>
+  <dl><dt><kbd>1</kbd>~<kbd>8</kbd></dt><dd>지금 음역의 레부터 높은 레까지</dd><dt><kbd>Ctrl</kbd> + 숫자</dt><dd>낮은 음</dd><dt><kbd>Shift</kbd> + 숫자</dt><dd>높은 음</dd><dt><kbd>Alt</kbd> + <kbd>1</kbd>~<kbd>5</kbd></dt><dd>지금 음역의 레<svg class="s" role="img" aria-label="샤프"><use href="#i-sharp"/></svg>, 파, 솔<svg class="s" role="img" aria-label="샤프"><use href="#i-sharp"/></svg>, 라<svg class="s" role="img" aria-label="샤프"><use href="#i-sharp"/></svg>, 도</dd><dt><kbd aria-label="왼쪽 화살표"><svg class="ar"><use href="#i-arrow"/></svg></kbd> <kbd aria-label="오른쪽 화살표"><svg class="ar r"><use href="#i-arrow"/></svg></kbd></dt><dd>앞의 음, 다음 음</dd><dt><kbd>Space</kbd></dt><dd>지금 음 다시 듣기</dd><dt>휘슬 종류에서</dt><dd><kbd aria-label="왼쪽 화살표"><svg class="ar"><use href="#i-arrow"/></svg></kbd> <kbd aria-label="오른쪽 화살표"><svg class="ar r"><use href="#i-arrow"/></svg></kbd> 다른 휘슬, <kbd>Space</kbd> 음계 듣기, <kbd>Esc</kbd> 뒤로</dd></dl></section>
   <section><h3>자료</h3>
-  <p>운지는 Clarke와 Susato의 공식 운지표를 맞춰 보고 정했어요. 손의 피부와 소리는 만들어 낸 것이며 실제 사람과 악기를 찍거나 녹음한 것이 아니에요. <a href="LICENSES.txt">사용 허락 문구</a></p></section>
+  <p>운지는 Clarke와 Susato의 공식 운지표를 맞춰 보고 정했어요. 손의 피부와 소리는 만들어 낸 것이며 실제 사람과 악기를 찍거나 녹음한 것이 아니에요. ‘휘슬 종류’의 12종은 알려진 치수로 새로 그린 모형이고, 특정 제품이 아니에요. <a href="LICENSES.txt">사용 허락 문구</a></p></section>
   </div>
 </dialog>
 <script type="module" src="js/app.js"></script>

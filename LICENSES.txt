@@ -1,4 +1,4 @@
-틴휘슬 운지법 배우기 앱에 쓴 자료와 사용 허락 (2026-12-27)
+틴휘슬 운지법 배우기 앱에 쓴 자료와 사용 허락 (2026-12-30)
 
 1) Momentum Human Rig (MHR), Meta Platforms, Inc. - Apache License 2.0 - https://github.com/facebookresearch/MHR
    쓴 곳: data/TinWhistle_D_Hands_web.glb와 img/ 그림에 나오는 손과 아래팔의 형태, 뼈대의 짜임, 손가락을 굽힐 때의 살 모양.
@@ -13,10 +13,14 @@
 5) 소리(js/voice.js): 녹음을 쓰지 않고 브라우저에서 만들어 낸다.
 6) 글꼴 fonts/tw-sans.woff2: SUIT(SUNN, http://sun.fo/suit)에서 화면에 쓰는 글자만 골라 만든 글꼴이다 - SIL Open Font License 1.1.
    원래 이름 SUIT는 고친 글꼴에 쓸 수 없는 이름이어서 Tw Sans로 바꾸었다.
-7) 높은음자리표와 샤프의 모양(index.html의 i-clef, i-sharp): Bravura(Steinberg Media Technologies GmbH)의 윤곽을 옮겼다 - SIL Open Font License 1.1.
+7) 높은음자리표, 올림표, 내림표의 모양(index.html의 i-clef, i-sharp, i-flat): Bravura(Steinberg Media Technologies GmbH)의 윤곽을 옮겼다 - SIL Open Font License 1.1.
 8) three.js r170(vendor/three.module.min.js, GLTFLoader.js, BufferGeometryUtils.js) - MIT License - https://github.com/mrdoob/three.js
    vendor/ 안의 import 경로를 폴더에 맞게 고쳤다. js/whistle-skin.js에는 three.js 셰이더의 몇 줄을 찾아 바꾸는 코드가 있다.
 9) meshoptimizer(vendor/meshopt_decoder.module.js, GLB의 압축) - MIT License, Copyright (c) 2016-2026 Arseny Kapoulkine - https://github.com/zeux/meshoptimizer
+10) 휘슬 종류 화면의 휘슬 12종(data/kinds/, img/kinds/): 이 작업에서 새로 만들었다(사진 아님). 특정 제품의 모양과 로고, 무늬를 따르지 않았고 치수와 구조만 참고했다.
+   치수의 출처: 황동 D는 3번의 논문. 황동 다섯 조의 길이는 Bax Music의 제품 표기(https://www.bax-shop.co.uk). 안지름, 양철 휘슬의 굵기, 로우 F의 관,
+   로우 D의 구멍 자리는 Chiff & Fipple 게시판(https://www.chiffandfipple.com)에 올라온 값. 양철 휘슬의 길이는 Terrapin Trading(https://terrapintrading.co.uk).
+   로우 휘슬의 길이와 겉지름은 MK Whistles(https://mkwhistles.com). 나머지는 계산하거나 어림한 값이다. 종류마다의 근거는 data/kinds/whistles.json의 source에 있다.
 
 앱을 옮기거나 다시 나눌 때는 이 문서를 함께 두어야 한다(1번, 6~9번의 조건).
 

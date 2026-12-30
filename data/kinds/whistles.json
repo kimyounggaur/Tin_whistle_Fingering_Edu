@@ -1,0 +1,1304 @@
+{
+ "unit": "mm",
+ "x": "취구 끝에서 관 끝으로 잰 거리",
+ "note": "tube_outer와 tube_bore는 [x, 지름]의 꺾은선이다. 머리 아래에서 관 끝까지다. frequency_hz는 여섯 구멍을 모두 막았을 때 목표로 삼은 소리다. source는 값의 근거다. 머리의 겉모양은 모두 어림이다",
+ "whistles": [
+  {
+   "id": "Low_D",
+   "name_ko": "로우 D",
+   "made_of": "알루미늄, 검은 마개, 황동 조율관",
+   "lowest_note": "D4",
+   "frequency_hz": 293.66,
+   "length": 570,
+   "tube_outer": [
+    [
+     60.0,
+     25.4
+    ],
+    [
+     199.0,
+     25.4
+    ],
+    [
+     200.0,
+     23.76
+    ],
+    [
+     203.0,
+     23.76
+    ],
+    [
+     204.0,
+     24.7
+    ],
+    [
+     205.0,
+     25.4
+    ],
+    [
+     569.5,
+     25.4
+    ]
+   ],
+   "tube_bore": [
+    [
+     60.0,
+     22.2
+    ],
+    [
+     569.5,
+     22.2
+    ]
+   ],
+   "window": {
+    "center": 38.7,
+    "length": 7.0,
+    "width": 13.0
+   },
+   "holes": [
+    {
+     "n": 1,
+     "x": 284.2,
+     "diameter": 7.5
+    },
+    {
+     "n": 2,
+     "x": 320.2,
+     "diameter": 10
+    },
+    {
+     "n": 3,
+     "x": 359.2,
+     "diameter": 10
+    },
+    {
+     "n": 4,
+     "x": 414.2,
+     "diameter": 7.5
+    },
+    {
+     "n": 5,
+     "x": 446.2,
+     "diameter": 11
+    },
+    {
+     "n": 6,
+     "x": 487.2,
+     "diameter": 9
+    }
+   ],
+   "hole_1_to_6": 203.0,
+   "parts": [
+    "Low_D_Head",
+    "Low_D_Block",
+    "Low_D_Slide",
+    "Low_D_Tube"
+   ],
+   "materials": [
+    "Aluminium",
+    "AluminiumInside",
+    "BlackPlastic",
+    "Brass"
+   ],
+   "source": {
+    "length": "제조사 치수",
+    "outer": "제조사 치수",
+    "bore": "어림",
+    "holes": "사용자 실측"
+   },
+   "files": {
+    "blender": "TinWhistle_Low_D_master.glb",
+    "web": "TinWhistle_Low_D_web.glb"
+   }
+  },
+  {
+   "id": "Low_F",
+   "name_ko": "로우 F",
+   "made_of": "알루미늄, 검은 마개, 황동 조율관",
+   "lowest_note": "F4",
+   "frequency_hz": 349.23,
+   "length": 485,
+   "tube_outer": [
+    [
+     55.0,
+     22.2
+    ],
+    [
+     184.0,
+     22.2
+    ],
+    [
+     185.0,
+     20.41
+    ],
+    [
+     188.0,
+     20.41
+    ],
+    [
+     189.0,
+     21.5
+    ],
+    [
+     190.0,
+     22.2
+    ],
+    [
+     484.5,
+     22.2
+    ]
+   ],
+   "tube_bore": [
+    [
+     55.0,
+     19.05
+    ],
+    [
+     484.5,
+     19.05
+    ]
+   ],
+   "window": {
+    "center": 37.9,
+    "length": 6.3,
+    "width": 11.5
+   },
+   "holes": [
+    {
+     "n": 1,
+     "x": 247.4,
+     "diameter": 7.4
+    },
+    {
+     "n": 2,
+     "x": 276.9,
+     "diameter": 9.6
+    },
+    {
+     "n": 3,
+     "x": 309.9,
+     "diameter": 9.6
+    },
+    {
+     "n": 4,
+     "x": 356.2,
+     "diameter": 7.4
+    },
+    {
+     "n": 5,
+     "x": 383.5,
+     "diameter": 11.0
+    },
+    {
+     "n": 6,
+     "x": 416.4,
+     "diameter": 8.4
+    }
+   ],
+   "hole_1_to_6": 169.0,
+   "parts": [
+    "Low_F_Head",
+    "Low_F_Block",
+    "Low_F_Slide",
+    "Low_F_Tube"
+   ],
+   "materials": [
+    "Aluminium",
+    "AluminiumInside",
+    "BlackPlastic",
+    "Brass"
+   ],
+   "source": {
+    "length": "제조사 치수",
+    "outer": "사용자 실측",
+    "bore": "사용자 실측",
+    "holes": "계산"
+   },
+   "files": {
+    "blender": "TinWhistle_Low_F_master.glb",
+    "web": "TinWhistle_Low_F_web.glb"
+   }
+  },
+  {
+   "id": "Brass_Bb",
+   "name_ko": "황동 B♭",
+   "made_of": "황동관(니켈 도금도 고를 수 있음), 플라스틱 마우스피스",
+   "lowest_note": "B♭4",
+   "frequency_hz": 466.16,
+   "length": 373,
+   "head": {
+    "length": 71.9,
+    "width": 21.7
+   },
+   "tube_outer": [
+    [
+     73.0,
+     15.7
+    ],
+    [
+     372.5,
+     15.7
+    ]
+   ],
+   "tube_bore": [
+    [
+     73.0,
+     15.1
+    ],
+    [
+     372.5,
+     15.1
+    ]
+   ],
+   "window": {
+    "center": 36.48,
+    "length": 6.02,
+    "width": 9.9
+   },
+   "holes": [
+    {
+     "n": 1,
+     "x": 186.4,
+     "diameter": 5.67
+    },
+    {
+     "n": 2,
+     "x": 211.2,
+     "diameter": 6.93
+    },
+    {
+     "n": 3,
+     "x": 240.3,
+     "diameter": 6.26
+    },
+    {
+     "n": 4,
+     "x": 269.5,
+     "diameter": 5.71
+    },
+    {
+     "n": 5,
+     "x": 292.7,
+     "diameter": 7.58
+    },
+    {
+     "n": 6,
+     "x": 324.2,
+     "diameter": 7.59
+    }
+   ],
+   "hole_1_to_6": 137.8,
+   "parts": [
+    "Brass_Bb_Head",
+    "Brass_Bb_Tube"
+   ],
+   "materials": [
+    "Mouthpiece_Purple",
+    "Brass",
+    "Nickel",
+    "BrassInside",
+    "NickelInside"
+   ],
+   "source": {
+    "length": "판매처 표기",
+    "outer": "안지름에 두께 0.3을 두 번 더함",
+    "bore": "사용자 실측",
+    "holes": "계산"
+   },
+   "files": {
+    "blender": "TinWhistle_Brass_Bb_master.glb",
+    "web": "TinWhistle_Brass_Bb_web.glb"
+   }
+  },
+  {
+   "id": "Brass_C",
+   "name_ko": "황동 C",
+   "made_of": "황동관(니켈 도금도 고를 수 있음), 플라스틱 마우스피스",
+   "lowest_note": "C5",
+   "frequency_hz": 523.25,
+   "length": 328,
+   "head": {
+    "length": 61.8,
+    "width": 19.5
+   },
+   "tube_outer": [
+    [
+     63.0,
+     14.1
+    ],
+    [
+     327.5,
+     14.1
+    ]
+   ],
+   "tube_bore": [
+    [
+     63.0,
+     13.5
+    ],
+    [
+     327.5,
+     13.5
+    ]
+   ],
+   "window": {
+    "center": 27.95,
+    "length": 5.63,
+    "width": 8.85
+   },
+   "holes": [
+    {
+     "n": 1,
+     "x": 162.3,
+     "diameter": 5.29
+    },
+    {
+     "n": 2,
+     "x": 184.4,
+     "diameter": 6.46
+    },
+    {
+     "n": 3,
+     "x": 210.4,
+     "diameter": 5.84
+    },
+    {
+     "n": 4,
+     "x": 236.3,
+     "diameter": 5.33
+    },
+    {
+     "n": 5,
+     "x": 257.0,
+     "diameter": 7.07
+    },
+    {
+     "n": 6,
+     "x": 285.1,
+     "diameter": 7.08
+    }
+   ],
+   "hole_1_to_6": 122.8,
+   "parts": [
+    "Brass_C_Head",
+    "Brass_C_Tube"
+   ],
+   "materials": [
+    "Mouthpiece_Red",
+    "Brass",
+    "Nickel",
+    "BrassInside",
+    "NickelInside"
+   ],
+   "source": {
+    "length": "판매처 표기",
+    "outer": "안지름에 두께 0.3을 두 번 더함",
+    "bore": "사용자 실측",
+    "holes": "계산"
+   },
+   "files": {
+    "blender": "TinWhistle_Brass_C_master.glb",
+    "web": "TinWhistle_Brass_C_web.glb"
+   }
+  },
+  {
+   "id": "Brass_D",
+   "name_ko": "황동 D",
+   "made_of": "황동관(니켈 도금도 고를 수 있음), 플라스틱 마우스피스",
+   "lowest_note": "D5",
+   "frequency_hz": 587.33,
+   "length": 293.5,
+   "head": {
+    "length": 59.0,
+    "width": 17.7
+   },
+   "tube_outer": [
+    [
+     60.0,
+     12.8
+    ],
+    [
+     293.0,
+     12.8
+    ]
+   ],
+   "tube_bore": [
+    [
+     60.0,
+     12.2
+    ],
+    [
+     293.0,
+     12.2
+    ]
+   ],
+   "window": {
+    "center": 26.5,
+    "length": 5.3,
+    "width": 8.0
+   },
+   "holes": [
+    {
+     "n": 1,
+     "x": 146.5,
+     "diameter": 4.94
+    },
+    {
+     "n": 2,
+     "x": 166.2,
+     "diameter": 6.03
+    },
+    {
+     "n": 3,
+     "x": 189.3,
+     "diameter": 5.45
+    },
+    {
+     "n": 4,
+     "x": 212.3,
+     "diameter": 4.97
+    },
+    {
+     "n": 5,
+     "x": 230.8,
+     "diameter": 6.6
+    },
+    {
+     "n": 6,
+     "x": 255.8,
+     "diameter": 6.61
+    }
+   ],
+   "hole_1_to_6": 109.3,
+   "parts": [
+    "Brass_D_Head",
+    "Brass_D_Tube"
+   ],
+   "materials": [
+    "Mouthpiece_Orange",
+    "Brass",
+    "Nickel",
+    "BrassInside",
+    "NickelInside"
+   ],
+   "source": {
+    "length": "논문 실측",
+    "outer": "논문 실측",
+    "bore": "논문 실측",
+    "holes": "논문 실측"
+   },
+   "files": {
+    "blender": "TinWhistle_Brass_D_master.glb",
+    "web": "TinWhistle_Brass_D_web.glb"
+   }
+  },
+  {
+   "id": "Brass_Eb",
+   "name_ko": "황동 E♭",
+   "made_of": "황동관(니켈 도금도 고를 수 있음), 플라스틱 마우스피스",
+   "lowest_note": "E♭5",
+   "frequency_hz": 622.25,
+   "length": 280,
+   "head": {
+    "length": 59.7,
+    "width": 16.8
+   },
+   "tube_outer": [
+    [
+     61.0,
+     12.2
+    ],
+    [
+     279.5,
+     12.2
+    ]
+   ],
+   "tube_bore": [
+    [
+     61.0,
+     11.6
+    ],
+    [
+     279.5,
+     11.6
+    ]
+   ],
+   "window": {
+    "center": 27.78,
+    "length": 5.14,
+    "width": 7.61
+   },
+   "holes": [
+    {
+     "n": 1,
+     "x": 141.2,
+     "diameter": 4.77
+    },
+    {
+     "n": 2,
+     "x": 159.7,
+     "diameter": 5.82
+    },
+    {
+     "n": 3,
+     "x": 181.5,
+     "diameter": 5.26
+    },
+    {
+     "n": 4,
+     "x": 203.2,
+     "diameter": 4.8
+    },
+    {
+     "n": 5,
+     "x": 220.7,
+     "diameter": 6.38
+    },
+    {
+     "n": 6,
+     "x": 244.3,
+     "diameter": 6.38
+    }
+   ],
+   "hole_1_to_6": 103.1,
+   "parts": [
+    "Brass_Eb_Head",
+    "Brass_Eb_Tube"
+   ],
+   "materials": [
+    "Mouthpiece_Yellow",
+    "Brass",
+    "Nickel",
+    "BrassInside",
+    "NickelInside"
+   ],
+   "source": {
+    "length": "판매처 표기",
+    "outer": "비율로 계산",
+    "bore": "비율로 계산",
+    "holes": "계산"
+   },
+   "files": {
+    "blender": "TinWhistle_Brass_Eb_master.glb",
+    "web": "TinWhistle_Brass_Eb_web.glb"
+   }
+  },
+  {
+   "id": "Brass_F",
+   "name_ko": "황동 F",
+   "made_of": "황동관(니켈 도금도 고를 수 있음), 플라스틱 마우스피스",
+   "lowest_note": "F5",
+   "frequency_hz": 698.46,
+   "length": 249,
+   "head": {
+    "length": 55.5,
+    "width": 15.5
+   },
+   "tube_outer": [
+    [
+     56.0,
+     11.2
+    ],
+    [
+     248.5,
+     11.2
+    ]
+   ],
+   "tube_bore": [
+    [
+     56.0,
+     10.6
+    ],
+    [
+     248.5,
+     10.6
+    ]
+   ],
+   "window": {
+    "center": 24.59,
+    "length": 4.87,
+    "width": 6.95
+   },
+   "holes": [
+    {
+     "n": 1,
+     "x": 125.4,
+     "diameter": 4.45
+    },
+    {
+     "n": 2,
+     "x": 142.0,
+     "diameter": 5.43
+    },
+    {
+     "n": 3,
+     "x": 161.4,
+     "diameter": 4.91
+    },
+    {
+     "n": 4,
+     "x": 180.7,
+     "diameter": 4.48
+    },
+    {
+     "n": 5,
+     "x": 196.2,
+     "diameter": 5.95
+    },
+    {
+     "n": 6,
+     "x": 217.2,
+     "diameter": 5.96
+    }
+   ],
+   "hole_1_to_6": 91.8,
+   "parts": [
+    "Brass_F_Head",
+    "Brass_F_Tube"
+   ],
+   "materials": [
+    "Mouthpiece_Green",
+    "Brass",
+    "Nickel",
+    "BrassInside",
+    "NickelInside"
+   ],
+   "source": {
+    "length": "판매처 표기",
+    "outer": "비율로 계산",
+    "bore": "비율로 계산",
+    "holes": "계산"
+   },
+   "files": {
+    "blender": "TinWhistle_Brass_F_master.glb",
+    "web": "TinWhistle_Brass_F_web.glb"
+   }
+  },
+  {
+   "id": "Brass_G",
+   "name_ko": "황동 G",
+   "made_of": "황동관(니켈 도금도 고를 수 있음), 플라스틱 마우스피스",
+   "lowest_note": "G5",
+   "frequency_hz": 783.99,
+   "length": 228,
+   "head": {
+    "length": 58.0,
+    "width": 14.1
+   },
+   "tube_outer": [
+    [
+     59.0,
+     10.2
+    ],
+    [
+     227.5,
+     10.2
+    ]
+   ],
+   "tube_bore": [
+    [
+     59.0,
+     9.6
+    ],
+    [
+     227.5,
+     9.6
+    ]
+   ],
+   "window": {
+    "center": 28.16,
+    "length": 4.59,
+    "width": 6.3
+   },
+   "holes": [
+    {
+     "n": 1,
+     "x": 118.1,
+     "diameter": 4.15
+    },
+    {
+     "n": 2,
+     "x": 132.9,
+     "diameter": 5.07
+    },
+    {
+     "n": 3,
+     "x": 150.1,
+     "diameter": 4.58
+    },
+    {
+     "n": 4,
+     "x": 167.3,
+     "diameter": 4.18
+    },
+    {
+     "n": 5,
+     "x": 181.2,
+     "diameter": 5.55
+    },
+    {
+     "n": 6,
+     "x": 199.8,
+     "diameter": 5.56
+    }
+   ],
+   "hole_1_to_6": 81.7,
+   "parts": [
+    "Brass_G_Head",
+    "Brass_G_Tube"
+   ],
+   "materials": [
+    "Mouthpiece_SkyBlue",
+    "Brass",
+    "Nickel",
+    "BrassInside",
+    "NickelInside"
+   ],
+   "source": {
+    "length": "판매처 표기",
+    "outer": "비율로 계산",
+    "bore": "비율로 계산",
+    "holes": "계산"
+   },
+   "files": {
+    "blender": "TinWhistle_Brass_G_master.glb",
+    "web": "TinWhistle_Brass_G_web.glb"
+   }
+  },
+  {
+   "id": "TinCone_D",
+   "name_ko": "양철 원뿔 D",
+   "made_of": "말아 이은 양철, 나무 마개",
+   "lowest_note": "D5",
+   "frequency_hz": 587.33,
+   "length": 290,
+   "tube_outer": [
+    [
+     60.0,
+     15.0
+    ],
+    [
+     76.0,
+     14.82
+    ],
+    [
+     88.0,
+     14.59
+    ],
+    [
+     100.0,
+     14.24
+    ],
+    [
+     116.0,
+     13.66
+    ],
+    [
+     128.0,
+     13.32
+    ],
+    [
+     158.0,
+     12.57
+    ],
+    [
+     232.0,
+     10.65
+    ],
+    [
+     289.5,
+     9.21
+    ]
+   ],
+   "tube_bore": [
+    [
+     60.0,
+     14.4
+    ],
+    [
+     76.0,
+     14.22
+    ],
+    [
+     84.0,
+     14.08
+    ],
+    [
+     100.0,
+     13.64
+    ],
+    [
+     116.0,
+     13.06
+    ],
+    [
+     124.0,
+     12.83
+    ],
+    [
+     229.0,
+     10.13
+    ],
+    [
+     289.5,
+     8.61
+    ]
+   ],
+   "window": {
+    "center": 22.7,
+    "length": 4.6,
+    "width": 10.0
+   },
+   "holes": [
+    {
+     "n": 1,
+     "x": 143.6,
+     "diameter": 5.4
+    },
+    {
+     "n": 2,
+     "x": 163.1,
+     "diameter": 6.2
+    },
+    {
+     "n": 3,
+     "x": 187.5,
+     "diameter": 5.8
+    },
+    {
+     "n": 4,
+     "x": 211.3,
+     "diameter": 5.4
+    },
+    {
+     "n": 5,
+     "x": 229.5,
+     "diameter": 6.6
+    },
+    {
+     "n": 6,
+     "x": 254.6,
+     "diameter": 6.0
+    }
+   ],
+   "hole_1_to_6": 111.0,
+   "parts": [
+    "TinCone_D_Tube",
+    "TinCone_D_Block"
+   ],
+   "materials": [
+    "Tin",
+    "TinInside",
+    "Cedar"
+   ],
+   "source": {
+    "length": "판매처 표기",
+    "outer": "사용자 실측(네 곳)",
+    "bore": "겉지름에서 두께 0.3을 두 번 뺌",
+    "holes": "계산"
+   },
+   "files": {
+    "blender": "TinWhistle_TinCone_D_master.glb",
+    "web": "TinWhistle_TinCone_D_web.glb"
+   }
+  },
+  {
+   "id": "Alu_D",
+   "name_ko": "알루미늄 D",
+   "made_of": "알루미늄관, 검은 플라스틱 머리",
+   "lowest_note": "D5",
+   "frequency_hz": 587.33,
+   "length": 298.5,
+   "head": {
+    "length": 73.0,
+    "width": 20.2
+   },
+   "tube_outer": [
+    [
+     74.0,
+     15.6
+    ],
+    [
+     298.0,
+     15.6
+    ]
+   ],
+   "tube_bore": [
+    [
+     74.0,
+     12.6
+    ],
+    [
+     298.0,
+     12.6
+    ]
+   ],
+   "window": {
+    "center": 32.0,
+    "length": 5.2,
+    "width": 8.6
+   },
+   "holes": [
+    {
+     "n": 1,
+     "x": 151.8,
+     "diameter": 6.4
+    },
+    {
+     "n": 2,
+     "x": 170.9,
+     "diameter": 7.4
+    },
+    {
+     "n": 3,
+     "x": 193.9,
+     "diameter": 6.8
+    },
+    {
+     "n": 4,
+     "x": 216.8,
+     "diameter": 6.4
+    },
+    {
+     "n": 5,
+     "x": 235.1,
+     "diameter": 8.2
+    },
+    {
+     "n": 6,
+     "x": 257.6,
+     "diameter": 7.2
+    }
+   ],
+   "hole_1_to_6": 105.8,
+   "parts": [
+    "Alu_D_Head",
+    "Alu_D_Tube"
+   ],
+   "materials": [
+    "BlackPlastic",
+    "Aluminium",
+    "AluminiumInside"
+   ],
+   "source": {
+    "length": "계산",
+    "outer": "사용자 실측",
+    "bore": "사용자 실측",
+    "holes": "계산"
+   },
+   "files": {
+    "blender": "TinWhistle_Alu_D_master.glb",
+    "web": "TinWhistle_Alu_D_web.glb"
+   }
+  },
+  {
+   "id": "Plastic_D",
+   "name_ko": "플라스틱 D",
+   "made_of": "두 토막 플라스틱",
+   "lowest_note": "D5",
+   "frequency_hz": 587.33,
+   "length": 299.2,
+   "head": {
+    "length": 78.5,
+    "width": 20.8
+   },
+   "tube_outer": [
+    [
+     79.0,
+     16.6
+    ],
+    [
+     286.0,
+     15.29
+    ],
+    [
+     287.0,
+     15.43
+    ],
+    [
+     288.0,
+     15.92
+    ],
+    [
+     289.0,
+     16.56
+    ],
+    [
+     290.0,
+     17.14
+    ],
+    [
+     291.0,
+     17.44
+    ],
+    [
+     298.0,
+     17.41
+    ],
+    [
+     298.7,
+     17.35
+    ]
+   ],
+   "tube_bore": [
+    [
+     79.0,
+     12.3
+    ],
+    [
+     298.7,
+     11.3
+    ]
+   ],
+   "window": {
+    "center": 33.0,
+    "length": 5.2,
+    "width": 8.6
+   },
+   "holes": [
+    {
+     "n": 1,
+     "x": 153.5,
+     "diameter": 6.6
+    },
+    {
+     "n": 2,
+     "x": 172.7,
+     "diameter": 7.6
+    },
+    {
+     "n": 3,
+     "x": 195.5,
+     "diameter": 7.0
+    },
+    {
+     "n": 4,
+     "x": 218.3,
+     "diameter": 6.6
+    },
+    {
+     "n": 5,
+     "x": 236.5,
+     "diameter": 8.4
+    },
+    {
+     "n": 6,
+     "x": 258.6,
+     "diameter": 7.2
+    }
+   ],
+   "hole_1_to_6": 105.1,
+   "parts": [
+    "Plastic_D_Head",
+    "Plastic_D_Tube"
+   ],
+   "materials": [
+    "IvoryPlastic",
+    "IvoryPlasticInside"
+   ],
+   "source": {
+    "length": "계산",
+    "outer": "어림",
+    "bore": "사용자 실측",
+    "holes": "계산"
+   },
+   "files": {
+    "blender": "TinWhistle_Plastic_D_master.glb",
+    "web": "TinWhistle_Plastic_D_web.glb"
+   }
+  },
+  {
+   "id": "Wood_D",
+   "name_ko": "나무 D",
+   "made_of": "짙은 나무, 밝은 나무 마개, 은빛 고리와 조율관",
+   "lowest_note": "D5",
+   "frequency_hz": 587.33,
+   "length": 295.0,
+   "head": {
+    "length": 72.0,
+    "width": 19.5
+   },
+   "tube_outer": [
+    [
+     73.0,
+     18.7
+    ],
+    [
+     78.0,
+     18.7
+    ],
+    [
+     79.0,
+     14.4
+    ],
+    [
+     82.0,
+     14.4
+    ],
+    [
+     83.0,
+     18.6
+    ],
+    [
+     88.0,
+     18.6
+    ],
+    [
+     89.0,
+     17.5
+    ],
+    [
+     111.0,
+     17.42
+    ],
+    [
+     135.0,
+     17.19
+    ],
+    [
+     157.0,
+     16.87
+    ],
+    [
+     219.0,
+     15.86
+    ],
+    [
+     237.0,
+     15.63
+    ],
+    [
+     253.0,
+     15.48
+    ],
+    [
+     263.0,
+     15.43
+    ],
+    [
+     271.0,
+     15.42
+    ],
+    [
+     274.0,
+     15.48
+    ],
+    [
+     283.0,
+     15.79
+    ],
+    [
+     287.0,
+     15.89
+    ],
+    [
+     288.0,
+     16.4
+    ],
+    [
+     289.0,
+     17.1
+    ],
+    [
+     294.5,
+     17.1
+    ]
+   ],
+   "tube_bore": [
+    [
+     73.0,
+     12.84
+    ],
+    [
+     99.0,
+     12.84
+    ],
+    [
+     100.0,
+     13.44
+    ],
+    [
+     101.0,
+     13.44
+    ],
+    [
+     102.0,
+     12.42
+    ],
+    [
+     292.0,
+     9.35
+    ],
+    [
+     293.0,
+     9.35
+    ],
+    [
+     294.5,
+     9.4
+    ]
+   ],
+   "window": {
+    "center": 34.0,
+    "length": 5.0,
+    "width": 8.6
+   },
+   "holes": [
+    {
+     "n": 1,
+     "x": 149.7,
+     "diameter": 6.4
+    },
+    {
+     "n": 2,
+     "x": 168.9,
+     "diameter": 7.4
+    },
+    {
+     "n": 3,
+     "x": 191.5,
+     "diameter": 6.8
+    },
+    {
+     "n": 4,
+     "x": 213.6,
+     "diameter": 6.2
+    },
+    {
+     "n": 5,
+     "x": 231.7,
+     "diameter": 7.8
+    },
+    {
+     "n": 6,
+     "x": 252.7,
+     "diameter": 6.4
+    }
+   ],
+   "hole_1_to_6": 103.0,
+   "parts": [
+    "Wood_D_Head",
+    "Wood_D_Block",
+    "Wood_D_Slide",
+    "Wood_D_Rings",
+    "Wood_D_Tube"
+   ],
+   "materials": [
+    "Wood",
+    "Boxwood",
+    "Silver",
+    "WoodInside"
+   ],
+   "source": {
+    "length": "계산",
+    "outer": "어림",
+    "bore": "사용자 실측",
+    "holes": "계산"
+   },
+   "files": {
+    "blender": "TinWhistle_Wood_D_master.glb",
+    "web": "TinWhistle_Wood_D_web.glb"
+   }
+  }
+ ]
+}

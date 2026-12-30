@@ -1,10 +1,10 @@
-// 틴휘슬 운지법 배우기: 건반, 구멍 지도, 오선, 안내 글, 단축키. 손은 stage.js, 소리는 voice.js, 음과 글은 notes.js에 있다.
+// 틴휘슬 운지법 배우기: 건반, 구멍 지도, 오선, 안내 글, 단축키. 손은 stage.js, 소리는 voice.js, 음과 글은 notes.js, 휘슬 종류 화면은 kinds.js에 있다.
 import { NOTES, LOW, HIGH, HOW, FINGER, nameOf, moved, hints } from "./notes.js";
 import { Stage, VIEW, HOLE } from "./stage.js";
 import { Voice } from "./voice.js";
+import { pretty, say } from "./signs.js";
 
 const $ = (id) => document.getElementById(id), press = (el, on) => el.setAttribute("aria-pressed", String(on)), calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
-const SHARP = '<svg class="s" aria-hidden="true"><use href="#i-sharp"/></svg>', pretty = (t) => t.replace("♯", SHARP), say = (t) => t.replace("♯", " 샤프").replace(/프(\d)/, "프 $1"); // 화면 읽기 프로그램에는 '샤프'로 읽힌다
 const STATE = { 1: "막음", 0: "엶", h: "반만 막음" }, MOVE = { off: "떼기", on: "막기", half: "반만" };
 const store = { get: () => { try { return JSON.parse(localStorage.getItem("tin-whistle") || "{}"); } catch { return {}; } }, set(v) { try { localStorage.setItem("tin-whistle", JSON.stringify({ ...store.get(), ...v })); } catch { /* 저장할 수 없으면 이번에만 쓴다 */ } } };
 
@@ -75,6 +75,7 @@ const lift = (e) => { if (finger?.id !== e.pointerId) return; finger = null; if 
 addEventListener("pointerup", lift); addEventListener("pointercancel", lift); $("keys").addEventListener("pointerdown", (e) => e.target.hasPointerCapture?.(e.pointerId) && e.target.releasePointerCapture(e.pointerId)); $("keys").addEventListener("contextmenu", (e) => e.preventDefault());
 
 document.addEventListener("click", (e) => {
+  const to = e.target.closest('a[href^="#"]'); if (to) { e.preventDefault(); location.hash = to.getAttribute("href"); return; }
   const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
   if (b.classList.contains("k")) { if (e.detail === 0) { stop(); tap(b); sound(); } } // 키보드로 눌렀을 때만. 손가락은 위에서 다룬다
   else if (d.v) { if (stage.look(d.v)) big(); }
@@ -82,17 +83,17 @@ document.addEventListener("click", (e) => {
   else if (b.id === "hear") { stop(); sound(1.4); } else if (b.id === "scale") scale(!run);
   else if (b.id === "alt") { stop(); pick(st.note, { alt: !st.alt }); sound(); }
   else if (b.id === "slow") { st.slow = stage.slow = !st.slow; press(b, st.slow); }
-  else if (b.id === "sound") { voice.muted = !voice.muted; if (voice.muted) voice.cut(); store.set({ muted: voice.muted }); mute(); }
+  else if (b.classList.contains("snd")) { voice.muted = !voice.muted; if (voice.muted) voice.cut(); store.set({ muted: voice.muted }); mute(); }
   else if (b.id === "help") $("guide").showModal(); else if (b.id === "close") $("guide").close();
   else if (d.m) { store.set({ mode: d.m }); if (d.m === "3d") open3D(true); else { stage.close(); pictures(); } }
 });
 const clampId = (i) => Math.min(25, Math.max(1, i)); $("guide").addEventListener("click", (e) => { if (e.target === $("guide")) $("guide").close(); });
-function mute() { press($("sound"), !voice.muted); $("sound").querySelector("use").setAttribute("href", voice.muted ? "#i-mute" : "#i-sound"); $("sound").querySelector("span").textContent = voice.muted ? "소리 꺼짐" : "소리 켜짐"; }
+function mute() { for (const b of document.querySelectorAll(".snd")) { press(b, !voice.muted); b.querySelector("use").setAttribute("href", voice.muted ? "#i-mute" : "#i-sound"); b.querySelector("span").textContent = voice.muted ? "소리 꺼짐" : "소리 켜짐"; } }
 
 /* 단축키: 숫자는 자리(code)로 읽는다. Shift나 맥의 Option과 함께 누르면 다른 글자가 들어오기 때문이다 */
 let held = "";
 addEventListener("keydown", (e) => {
-  if ($("guide").open || e.isComposing || e.metaKey) return; if (e.key === "Alt") { e.preventDefault(); return; }
+  if (away() || $("guide").open || e.isComposing || e.metaKey) return; if (e.key === "Alt") { e.preventDefault(); return; }
   const m = /^(?:Digit|Numpad)([1-8])$/.exec(e.code);
   if (m) {
     e.preventDefault(); if (e.repeat) return; const reg = e.ctrlKey ? 0 : e.shiftKey ? 1 : st.reg, L = reg ? HIGH : LOW, n = L.filter((x) => x.main !== e.altKey)[Number(m[1]) - 1]; if (!n) return;
@@ -102,7 +103,7 @@ addEventListener("keydown", (e) => {
   if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); stop(); const d = e.key === "ArrowRight" ? 1 : -1; let i = st.note.id + d; while (byId(i) && !byId(i).main) i += d; if (byId(i)) { pick(byId(i), { reg: d > 0 && i === 13 ? 0 : d < 0 && i === 13 ? 1 : st.reg }); sound(); } }
   else if (e.code === "Space" && !e.target.closest?.("button,a")) { e.preventDefault(); stop(); sound(); } else if (e.key === "Escape") stop();
 });
-addEventListener("keyup", (e) => { if (e.key === "Alt") e.preventDefault(); if (e.code === held) { held = ""; voice.end(); } });
+addEventListener("keyup", (e) => { if (e.key === "Alt" && !away()) e.preventDefault(); if (e.code === held) { held = ""; voice.end(); } });
 addEventListener("blur", () => { held = ""; finger = null; voice.end(); }); document.addEventListener("visibilitychange", () => { if (document.hidden) { stop(); voice.cut(); } });
 
 /* 무대 위의 글 */
@@ -125,12 +126,23 @@ const tell = (t, sec = 4) => { $("load").hidden = !t; $("load").querySelector("s
 async function open3D(force = false) {
   if (stage.three || opening) return; opening = true; const bar = $("load").querySelector("progress"); $("load").hidden = false; $("load").querySelector("span").textContent = "3D 손을 불러오는 중이에요"; bar.hidden = false; bar.value = 0;
   try {
-    const three = await stage.open(document.documentElement.dataset.model, (v) => { bar.value = v; }); opening = false; $("load").hidden = true; mode("3d"); await new Promise((ok) => setTimeout(ok, 700)); if (!stage.three) return;
+    const three = await stage.open(document.documentElement.dataset.model, (v) => { bar.value = v; }); opening = false; $("load").hidden = true; mode("3d"); await new Promise((ok) => setTimeout(ok, 700)); while (away()) await new Promise((ok) => addEventListener("hashchange", () => setTimeout(ok, 700), { once: true })); if (!stage.three) return;
     let ms = three.speed(stage.g, stage.f); if (ms > 40) { three.lighten(); stage.redraw(); await new Promise((ok) => setTimeout(ok, 60)); ms = three.speed(stage.g, stage.f); } if (ms > 180 && !force) { stage.close(); pictures(); tell("이 기기에서는 3D가 느려서 그림으로 보여 드려요", 6); }
   } catch (err) { console.warn(err); opening = false; pictures(); tell("이 기기에서는 3D 대신 그림으로 보여 드려요", 5); }
 }
 mute(); mode("pic"); draw(null); document.documentElement.dataset.ready = "1";
+
+/* 휘슬 종류 화면: 주소가 #kinds로 시작하면 그 화면을 보인다. 코드는 처음 열 때 받는다 */
+let kinds = null, coming = null, begun = false; const away = () => document.documentElement.dataset.view === "kinds";
+async function route() {
+  const on = location.hash.startsWith("#kinds"), was = away(); document.documentElement.dataset.view = on ? "kinds" : "app"; if (on !== was) { stop(); voice.cut(); if ($("guide").open) $("guide").close(); }
+  if (!on) { kinds?.hide(); document.title = "틴휘슬 운지법 배우기"; if (was) { stage.redraw(); $("to-kinds").focus({ preventScroll: true }); if (!begun) begin(); } return; }
+  const want = () => { const { mode: m } = store.get(); return m === "3d" ? "sure" : m !== "pic" && !navigator.connection?.saveData; }; kinds = await (coming ??= import("./kinds.js").then((m) => new m.KindsScreen({ voice, calm, want }))); if (location.hash.startsWith("#kinds")) kinds.show(location.hash);
+}
+addEventListener("hashchange", route); if (away()) route();
+
 function begin() {
+  if (begun || away()) return; begun = true; // 휘슬 종류 화면부터 열었으면 운지 화면으로 올 때 받는다
   const { mode: want } = store.get(); warm(CODES.filter((c) => c.includes("h")).map((c) => `img/half/${c}.webp`));
   if (want === "pic") pictures(); else if (!navigator.connection?.saveData) open3D(want === "3d"); // 데이터를 아끼는 중이면 3D를 스스로 받지 않는다. 안내 창에서 켤 수 있다
 }
