@@ -90,7 +90,10 @@ export class Stage {
   }
 
   // 그림 한 장을 3D와 같은 자리에 놓는다
-  #lay(im) { const v = VIEW[im.dataset.view], { s, ox, oy } = this.f, w = v.span * s; im.style.width = `${w}px`; im.style.transform = `translate(${ox + (v.pic[0] - v.span / 2) * s}px,${oy - (v.pic[1] + v.span * 0.625) * s}px)`; }
+  #lay(im) {
+    const v = VIEW[im.dataset.view], { s, ox, oy } = this.f, w = v.span * s, x = ox + (v.pic[0] - v.span / 2) * s, end = this.f.w - x; im.style.width = `${w}px`; im.style.transform = `translate(${x}px,${oy - (v.pic[1] + v.span * 0.625) * s}px)`;
+    im.style.maskImage = im.style.webkitMaskImage = end < w ? `linear-gradient(90deg,#000 ${end - 26}px,transparent ${end}px)` : ""; // 구멍 지도 옆에서 팔이 잘려 보이지 않게 3D 화면(.three)처럼 끝을 흐린다
+  }
   async #picture() {
     const view = VIEW[this.view]?.span ? this.view : "front", key = `${view}/${this.code}`; if (key === this.picKey) return; this.picKey = key;
     const im = new Image(); im.alt = ""; im.className = "pic"; im.draggable = false; im.dataset.view = view; im.src = `img/${key}.webp`; try { await im.decode(); } catch { return; } if (this.picKey !== key || this.three) return;
@@ -114,7 +117,7 @@ export class Stage {
 
 // 3D 파일을 받는다. 확장자가 .txt면 base64로 적은 파일이다
 async function download(url, onProgress) {
-  const r = await fetch(url); if (!r.ok) throw new Error(`${url} ${r.status}`); const text = url.endsWith(".txt"), all = text ? 3.81e6 : 2.86e6, parts = [], rd = r.body.getReader(), td = new TextDecoder(); let n = 0, t = "";
+  const r = await fetch(url); if (!r.ok) throw new Error(`${url} ${r.status}`); const text = url.endsWith(".txt"), all = text ? 3.9e6 : 2.92e6, parts = [], rd = r.body.getReader(), td = new TextDecoder(); let n = 0, t = "";
   for (;;) { const { done, value } = await rd.read(); if (done) break; n += value.length; if (text) t += td.decode(value, { stream: true }); else parts.push(value); onProgress(Math.min(0.99, n / all)); }
   if (!text) return new Blob(parts).arrayBuffer(); const s = atob(t), b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return b.buffer;
 }

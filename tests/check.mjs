@@ -2,6 +2,7 @@
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { NOTES, LOW, HIGH, HOW, BREATH, nameOf, steps, hints, moved } from "../js/notes.js";
 import { KINDS, GROUPS, HEAD, scaleOf } from "../js/kinds-data.js";
+import { MeshoptDecoder } from "../vendor/meshopt_decoder.module.js";
 
 const at = (p) => new URL(`../${p}`, import.meta.url), bad = [], check = (ok, text) => { if (!ok) bad.push(text); };
 const data = JSON.parse(readFileSync(at("data/fingerings.json"), "utf8")), B = { 살짝: 0, "조금 더 세게": 1, "더 세게": 2 }, CODE = /^[01h]{3}[01][01h]{2}$/;
@@ -39,4 +40,14 @@ for (const k of KINDS) {
 }
 for (const [dir, set] of [["data/kinds/", want], ["img/kinds/", pics]]) { const has = readdirSync(at(dir)); for (const f of set) check(has.includes(f), `${dir}${f} 파일이 없습니다`); for (const f of has) check(set.has(f), `${dir}${f}는 쓰지 않는 파일입니다`); }
 
-console.log(bad.length ? bad.join("\n") : "모두 맞습니다: 25음, 운지 16가지, 그림 69장, 휘슬 12종과 그림 90장"); process.exitCode = bad.length ? 1 : 0;
+// 5. 양손 3D 파일에서 구멍을 여닫을 때 관과 손끝의 그늘이 바뀐다. 압축 도구가 이 값을 모두 0으로 만들면 손가락을 떼도 그늘이 남는다
+await MeshoptDecoder.ready; const glb = readFileSync(at("data/TinWhistle_D_Hands_web.glb")), end = 20 + glb.readUInt32LE(12), G = JSON.parse(glb.subarray(20, end)), bin = glb.subarray(end + 8);
+const alive = (i) => { const z = G.bufferViews[G.accessors[i]?.bufferView]?.extensions?.EXT_meshopt_compression; if (!z) return false; const out = new Uint8Array(z.count * z.byteStride), o = z.byteOffset ?? 0; MeshoptDecoder.decodeGltfBuffer(out, z.count, z.byteStride, bin.subarray(o, o + z.byteLength), z.mode, z.filter); return out.some(Boolean); };
+const SHADE = { TinWhistle_TubeMesh: 11, L_SkinMesh: 12, R_SkinMesh: 10 };
+for (const [name, count] of Object.entries(SHADE)) {
+  const m = G.meshes.find((x) => x.name === name), t = m?.extras?.targetNames ?? []; check(t.length === count && t.every((x) => /^(open|half|release|halfpress)[1-6]$/.test(x)), `${name}: 구멍마다 바뀌는 모양의 이름이 다릅니다`);
+  for (const [i, x] of t.entries()) check(m.primitives.every((p) => alive(p.targets[i].COLOR_0)), `${name}: ${x}의 그늘 값이 비어 있습니다`);
+}
+for (const n of ["Mouth", "Window", "Hole_1", "Hole_2", "Hole_3", "Hole_4", "Hole_5", "Hole_6", "Foot"]) check(G.nodes.some((x) => x.name === n), `양손 3D 파일에 ${n} 자리가 없습니다`);
+
+console.log(bad.length ? bad.join("\n") : "모두 맞습니다: 25음, 운지 16가지, 그림 69장, 휘슬 12종과 그림 90장, 양손 3D의 그늘 33가지"); process.exitCode = bad.length ? 1 : 0;
