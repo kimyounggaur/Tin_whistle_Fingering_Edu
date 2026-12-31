@@ -26,6 +26,27 @@ export class Voice {
   end(least = 0.6) { if (!this.#held) return; this.#held = false; this.#off(Math.max(this.#ctx.currentTime, this.#from + least)); }
   /** 정한 길이만큼 낸다 */
   play(freq, breath, sec = 0.9) { this.start(freq, breath); this.end(sec); }
+  /* 때를 정해 예약하기. 곡 연습에서 쓴다 */
+  #plan = []; #levels = new Map(); // 예약한 소리들과, 작게 낼 때 거치는 자리
+  /** 소리판을 깨운다. 사람이 단추를 누른 그 자리에서 불러야 휴대폰이 소리를 허락한다. 소리를 낼 수 있으면 참 */
+  async wake() { if (this.muted) return false; const c = this.#ready(); if (!c) return false; if (!this.live) await Promise.race([c.resume().catch(() => {}), new Promise((ok) => setTimeout(ok, 400))]); return this.live; }
+  /** 소리판의 지금 시각(초) */
+  get time() { return this.#ctx?.currentTime ?? 0; }
+  /** 예약한 소리가 귀에 닿기까지 늦는 시간(초) */
+  get delay() { return Math.min(0.25, this.#ctx?.outputLatency || this.#ctx?.baseLatency || 0); }
+  #keep(off, end) { const now = this.time; this.#plan = this.#plan.filter((p) => p.end + 0.4 > now); this.#plan.push({ off, end }); }
+  /** at부터 end까지 한 음을 예약한다. level은 크기 */
+  note(freq, breath, at, end, level = 1) {
+    const c = this.#ctx; let g = this.#levels.get(level); if (!g) { g = c.createGain(); g.gain.value = level; g.connect(this.#out); this.#levels.set(level, g); }
+    const off = tone(c, g, freq, breath, at); off(end); this.#keep(off, end);
+  }
+  /** 예비 박의 딱 소리를 예약한다. strong은 첫 박 */
+  click(at, strong) {
+    const c = this.#ctx, o = c.createOscillator(), g = c.createGain(); o.frequency.value = strong ? 1800 : 1300; g.gain.value = 0; g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(strong ? 0.4 : 0.28, at + 0.002); g.gain.exponentialRampToValueAtTime(0.001, at + 0.08);
+    o.connect(g).connect(this.#out); o.onended = () => g.disconnect(); o.start(at); o.stop(at + 0.09); this.#keep((t) => { g.disconnect(); o.stop(t); }, at + 0.09);
+  }
+  /** 예약한 소리를 모두 멈춘다 */
+  hush() { const now = this.time; for (const p of this.#plan) if (p.end + 0.3 > now) p.off(now); this.#plan = []; }
   /** 바로 멈춘다 */
   cut() { this.#held = false; if (this.#off) { this.#off(this.#ctx.currentTime); this.#off = null; } }
 }
