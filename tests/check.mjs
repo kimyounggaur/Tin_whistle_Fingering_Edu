@@ -2,6 +2,9 @@
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { NOTES, LOW, HIGH, HOW, BREATH, nameOf, steps, hints, moved } from "../js/notes.js";
 import { KINDS, GROUPS, HEAD, scaleOf } from "../js/kinds-data.js";
+import { SONGS } from "../js/songs.js";
+import { readSong, hardSpots } from "../js/score.js";
+import { preview } from "../js/practice.js";
 import { MeshoptDecoder } from "../vendor/meshopt_decoder.module.js";
 
 const at = (p) => new URL(`../${p}`, import.meta.url), bad = [], check = (ok, text) => { if (!ok) bad.push(text); };
@@ -50,4 +53,14 @@ for (const [name, count] of Object.entries(SHADE)) {
 }
 for (const n of ["Mouth", "Window", "Hole_1", "Hole_2", "Hole_3", "Hole_4", "Hole_5", "Hole_6", "Foot"]) check(G.nodes.some((x) => x.name === n), `양손 3D 파일에 ${n} 자리가 없습니다`);
 
-console.log(bad.length ? bad.join("\n") : "모두 맞습니다: 25음, 운지 16가지, 그림 69장, 휘슬 12종과 그림 90장, 양손 3D의 그늘 33가지"); process.exitCode = bad.length ? 1 : 0;
+// 6. 곡: 모든 음이 음 표에 있고, 마디마다 박이 맞고, 원곡이 적혀 있다
+check(new Set(SONGS.map((s) => s.id)).size === SONGS.length, "곡의 id가 겹칩니다");
+for (const s of SONGS) {
+  check(/^[a-z]+$/.test(s.id) && s.title, `${s.title || s.id}: id나 이름이 이상합니다`); check(s.origin, `${s.title}: 원곡이 적혀 있지 않습니다`); check(s.bpm > 0, `${s.title}: 빠르기가 0보다 커야 합니다`);
+  let read; try { read = readSong(s); } catch (e) { bad.push(e.message); continue; }
+  read.bars.forEach((b, i) => check(b === s.beats, `${s.title}: ${i + 1}번째 마디의 박이 ${b}입니다 (${s.beats}이어야 합니다)`)); check(hardSpots(read).length <= 3, `${s.title}: 어려운 곳이 셋을 넘습니다`);
+}
+check(readSong({ title: "시험", lines: ["더높은레 높은도♯:0.5"] }).notes.map((n) => n.note.id).join() === "25,24", "더 높은 레를 곡에 적을 수 없습니다");
+for (const a of NOTES) for (const b of [...NOTES, null]) { const p = preview(a, b); check(/요\.$/.test(p.head) && p.body.length && p.body.every((t) => /요\.$/.test(t)), `${nameOf(a)} → ${b ? nameOf(b) : "끝"}: 다음 음 안내가 이상합니다`); }
+
+console.log(bad.length ? bad.join("\n") : `모두 맞습니다: 25음, 운지 16가지, 그림 69장, 휘슬 12종과 그림 90장, 양손 3D의 그늘 33가지, 곡 ${SONGS.length}개`); process.exitCode = bad.length ? 1 : 0;
