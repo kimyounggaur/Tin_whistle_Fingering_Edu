@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>틴휘슬 운지법 배우기</title>
-<meta name="description" content="D조 틴휘슬의 25음 운지를 3D 손과 구멍 지도, 소리로 배우고, 휘슬 12종을 3D로 돌려 보는 웹앱입니다.">
+<meta name="description" content="D조 틴휘슬의 25음 운지를 3D 손과 구멍 지도, 소리로 배우고, 짧은 곡을 네 걸음으로 익히고, 휘슬 12종을 3D로 돌려 보는 웹앱입니다.">
 <meta name="theme-color" content="#dbe6ff">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -27,6 +27,8 @@
 <symbol id="i-whistle" viewBox="0 0 24 24"><path transform="rotate(45 12 12)" fill="currentColor" fill-rule="evenodd" d="M10.2 1h3.6l.9 6.8V22a1 1 0 0 1-1 1h-3.4a1 1 0 0 1-1-1V7.8zM10.7 4.6h2.6v1.7h-2.6zM12 11.1a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3zm0 3.6a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3zm0 3.6a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3z"/></symbol>
 <symbol id="i-rows" viewBox="0 0 24 24"><path d="M5 4v16M9.7 7.5V20M14.3 11v9M19 14v6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
 <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor"/></symbol>
+<symbol id="i-song" viewBox="0 0 24 24"><path d="M9.5 17V5.6L19 3.8v11.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><ellipse cx="7" cy="17.4" rx="3.2" ry="2.5" fill="currentColor"/><ellipse cx="16.5" cy="15.6" rx="3.2" ry="2.5" fill="currentColor"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M6 5.2v13.6L15.5 12z" fill="currentColor"/><path d="M18 5.8v12.4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
 </svg>
 <div id="app">
 <header>
@@ -41,6 +43,7 @@
   <div id="scene" data-on="pic">
     <span class="tag" data-h="left">왼손</span><span class="tag" data-h="right">오른손</span>
     <figure id="big" hidden><img alt="" width="400" height="400"><figcaption></figcaption></figure>
+    <p id="beat" aria-hidden="true" hidden></p>
     <p id="load" role="status" hidden><span></span><progress max="1" value="0"></progress></p>
     <p id="check">쥐는 자세는 강사 확인 전이에요</p>
   </div>
@@ -62,8 +65,19 @@
     <button data-r="0" aria-pressed="true"><b>낮은 음</b><span>살짝 불어요</span><kbd>Ctrl + 1~8</kbd></button>
     <button data-r="1" aria-pressed="false"><b>높은 음</b><span>조금 더 세게 불어요</span><kbd>Shift + 1~8</kbd></button>
     <button id="scale"><svg><use href="#i-play"/></svg><span>음계 듣기</span></button>
+    <button id="songs"><svg aria-hidden="true"><use href="#i-song"/></svg><span>곡 연습</span></button>
   </div>
   <div id="keys"></div>
+  <div id="song" role="group" aria-label="곡 연습" hidden>
+    <div id="song-top">
+      <select id="song-pick" aria-label="곡 고르기"></select>
+      <div id="line"><button id="line-prev" aria-label="앞 줄"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></svg></button><span id="line-no"></span><button id="line-next" aria-label="다음 줄"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></button></div>
+      <button id="song-close">건반으로</button>
+    </div>
+    <ol id="strip"></ol>
+    <div id="steps" role="group" aria-label="연습 걸음"><button data-step="0">듣기</button><button data-step="1">한 음씩</button><button data-step="2">어려운 곳</button><button data-step="3">따라 연주</button></div>
+    <div id="ctl"><button id="back">이전 음</button><button id="go"><svg aria-hidden="true"><use href="#i-play"/></svg><span></span></button><button id="again">다시 듣기</button><button id="speed"></button><button id="loop">줄 반복</button><button id="countin">예비 박</button></div>
+  </div>
 </section>
 </div>
 
@@ -103,13 +117,16 @@
   <p>손 모양이 같아도 살짝 불면 낮은 음, 조금 더 세게 불면 높은 음이 나요. ‘낮은 음’과 ‘높은 음’ 단추를 번갈아 누르면 손은 거의 그대로이고 부는 세기만 바뀌어요. 레와 도는 두 음역의 손 모양이 달라요.</p></section>
   <section><h3>소리</h3>
   <p>틴휘슬은 악보에 적힌 음보다 한 옥타브 높은 소리가 나요. 이 앱도 실제 높이로 들려줘요. ‘휘슬 종류’에서는 휘슬마다 높이만 다르고 음색은 같은 연습음이 나와요. 소리가 나지 않으면 휴대폰의 무음 스위치와 화면 위의 소리 단추를 확인해 주세요. 건반을 누르고 있으면 소리가 이어져요.</p></section>
+  <section><h3>곡 연습</h3>
+  <p>‘곡 연습’을 누르면 짧은 곡을 네 걸음으로 익혀요. ‘듣기’에서 손과 소리를 보고 듣고, ‘한 음씩’에서 단추를 눌러 가며 손 모양을 따라 잡아요. ‘어려운 곳’은 손가락이 많이 바뀌는 두 음을 되풀이하고, ‘따라 연주’는 예비 박을 센 뒤 작은 길잡이 가락과 함께 불어요. 구멍 지도의 테두리와 노란 칸은 다음에 움직일 손가락이에요. 이 앱은 마이크를 쓰지 않아서 연주가 맞았는지 확인해 주지는 않아요.</p>
+  <p id="origins"></p></section>
   <section><h3>휘슬 종류</h3>
   <p>위의 ‘휘슬 종류’를 누르면 로우 휘슬, 조가 다른 황동 휘슬, 재료가 다른 D조 휘슬까지 12종을 돌려 볼 수 있어요. 휘슬의 이름은 여섯 구멍을 모두 막았을 때 나는 음이에요. C 휘슬은 도, D 휘슬은 레가 나요. 기본 운지는 모두 같아요.</p></section>
   <section><h3>손 보기</h3>
   <p>3D 손은 끌면 돌아가고, 두 손가락으로 벌리면 커져요. 움직임이 느린 기기에서는 그림으로 바꿔 보세요.</p>
   <div id="mode" role="group" aria-label="손을 보여 주는 방법"><button data-m="3d" aria-pressed="true">3D 손</button><button data-m="pic" aria-pressed="false">그림</button></div></section>
   <section class="pc"><h3>단축키</h3>
-  <dl><dt><kbd>1</kbd>~<kbd>8</kbd></dt><dd>지금 음역의 레부터 높은 레까지</dd><dt><kbd>Ctrl</kbd> + 숫자</dt><dd>낮은 음</dd><dt><kbd>Shift</kbd> + 숫자</dt><dd>높은 음</dd><dt><kbd>Alt</kbd> + <kbd>1</kbd>~<kbd>5</kbd></dt><dd>지금 음역의 레<svg class="s" role="img" aria-label="샤프"><use href="#i-sharp"/></svg>, 파, 솔<svg class="s" role="img" aria-label="샤프"><use href="#i-sharp"/></svg>, 라<svg class="s" role="img" aria-label="샤프"><use href="#i-sharp"/></svg>, 도</dd><dt><kbd aria-label="왼쪽 화살표"><svg class="ar"><use href="#i-arrow"/></svg></kbd> <kbd aria-label="오른쪽 화살표"><svg class="ar r"><use href="#i-arrow"/></svg></kbd></dt><dd>앞의 음, 다음 음</dd><dt><kbd>Space</kbd></dt><dd>지금 음 다시 듣기</dd><dt>휘슬 종류에서</dt><dd><kbd aria-label="왼쪽 화살표"><svg class="ar"><use href="#i-arrow"/></svg></kbd> <kbd aria-label="오른쪽 화살표"><svg class="ar r"><use href="#i-arrow"/></svg></kbd> 다른 휘슬, <kbd>Space</kbd> 음계 듣기, <kbd>Esc</kbd> 뒤로</dd></dl></section>
+  <dl><dt><kbd>1</kbd>~<kbd>8</kbd></dt><dd>지금 음역의 레부터 높은 레까지</dd><dt><kbd>Ctrl</kbd> + 숫자</dt><dd>낮은 음</dd><dt><kbd>Shift</kbd> + 숫자</dt><dd>높은 음</dd><dt><kbd>Alt</kbd> + <kbd>1</kbd>~<kbd>5</kbd></dt><dd>지금 음역의 레<svg class="s" role="img" aria-label="샤프"><use href="#i-sharp"/></svg>, 파, 솔<svg class="s" role="img" aria-label="샤프"><use href="#i-sharp"/></svg>, 라<svg class="s" role="img" aria-label="샤프"><use href="#i-sharp"/></svg>, 도</dd><dt><kbd aria-label="왼쪽 화살표"><svg class="ar"><use href="#i-arrow"/></svg></kbd> <kbd aria-label="오른쪽 화살표"><svg class="ar r"><use href="#i-arrow"/></svg></kbd></dt><dd>앞의 음, 다음 음</dd><dt><kbd>Space</kbd></dt><dd>지금 음 다시 듣기</dd><dt>곡 연습에서</dt><dd><kbd aria-label="왼쪽 화살표"><svg class="ar"><use href="#i-arrow"/></svg></kbd> <kbd aria-label="오른쪽 화살표"><svg class="ar r"><use href="#i-arrow"/></svg></kbd> 앞뒤 음, <kbd>Space</kbd> 시작과 멈춤, <kbd>Esc</kbd> 멈춤</dd><dt>휘슬 종류에서</dt><dd><kbd aria-label="왼쪽 화살표"><svg class="ar"><use href="#i-arrow"/></svg></kbd> <kbd aria-label="오른쪽 화살표"><svg class="ar r"><use href="#i-arrow"/></svg></kbd> 다른 휘슬, <kbd>Space</kbd> 음계 듣기, <kbd>Esc</kbd> 뒤로</dd></dl></section>
   <section><h3>자료</h3>
   <p>운지는 Clarke와 Susato의 공식 운지표를 맞춰 보고 정했어요. 손의 피부와 소리는 만들어 낸 것이며 실제 사람과 악기를 찍거나 녹음한 것이 아니에요. ‘휘슬 종류’의 12종은 알려진 치수로 새로 그린 모형이고, 특정 제품이 아니에요. <a href="LICENSES.txt">사용 허락 문구</a></p></section>
   </div>

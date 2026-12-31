@@ -13,7 +13,7 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-FILES = ["index.html", "js/app.js", "js/notes.js", "js/stage.js", "js/kinds.js", "js/kinds-data.js", "js/kinds-stage.js"]
+FILES = ["index.html", "js/app.js", "js/notes.js", "js/stage.js", "js/practice.js", "js/songs.js", "js/kinds.js", "js/kinds-data.js", "js/kinds-stage.js"]
 NAMES = {1: "Tw Sans", 3: "Tw Sans subset", 4: "Tw Sans", 6: "TwSans", 16: "Tw Sans", 25: "TwSans"}
 
 text = "".join(open(os.path.join(ROOT, f), encoding="utf-8").read() for f in FILES)
